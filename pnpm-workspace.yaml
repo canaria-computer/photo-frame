@@ -1,0 +1,12 @@
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  deasync: true
+  esbuild: true
+  sharp: true
+  vercel: true
+minimumReleaseAge: 1440
+ignoreWorkspaceRootCheck: true
+packages:
+  - "."
+  - "crates/wasm-core/pkg"

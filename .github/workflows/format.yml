@@ -1,0 +1,148 @@
+name: Format Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: format-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ESLint and Deno
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      patch-ready: ${{ steps.upload.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "12.26.0"
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.8
+      - name: Install dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+      - name: Check ESLint rules
+        id: eslint
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        run: pnpm lint
+      - name: Check Deno formatting
+        id: deno
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        run: pnpm fmt.check
+      - name: Generate formatting patch
+        id: patch
+        if: >-
+          failure() &&
+          (steps.eslint.outcome == 'failure' || steps.deno.outcome == 'failure') &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          !startsWith(github.head_ref, 'automation/format-') &&
+          !startsWith(github.head_ref, 'wasm-artifacts/pr-')
+        run: bash scripts/format-patch.sh
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: failure() && steps.patch.outcome == 'success'
+        with:
+          name: format-patch
+          path: ${{ runner.temp }}/format.patch
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  propose:
+    name: Propose signed format PR
+    needs: check
+    if: >-
+      !cancelled() &&
+      (needs.check.result == 'success' || needs.check.outputs.patch-ready == 'true') &&
+      github.event_name == 'pull_request' &&
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'automation/format-') &&
+      !startsWith(github.head_ref, 'wasm-artifacts/pr-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: needs.check.outputs.patch-ready == 'true'
+        with:
+          name: format-patch
+          path: ${{ runner.temp }}
+      - name: Check that the original PR is current
+        id: original
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { pathToFileURL } = await import("node:url");
+            const script = await import(pathToFileURL(process.cwd() + "/scripts/format-pr.js"));
+            return script.isCurrent(github, context);
+      - name: Apply formatting patch
+        if: steps.original.outputs.result == 'true' && needs.check.outputs.patch-ready == 'true'
+        run: git apply --allow-empty "$RUNNER_TEMP/format.patch"
+      - uses: peter-evans/create-pull-request@v8
+        if: steps.original.outputs.result == 'true'
+        with:
+          token: ${{ github.token }}
+          base: ${{ github.head_ref }}
+          branch: automation/format-pr-${{ github.event.pull_request.number }}
+          sign-commits: true
+          delete-branch: true
+          commit-message: "style(format): apply automated formatting"
+          title: "style(format): PR #${{ github.event.pull_request.number }} の自動整形"
+          body: |
+            PR #${{ github.event.pull_request.number }} の ESLint・Deno による自動修正です。
+            元のブランチへマージすると、元の PR で整形チェックが再実行されます。
+
+            整形元コミット: ${{ github.event.pull_request.head.sha }}
+
+  cleanup:
+    name: Clean up format PR on close
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'automation/format-') &&
+      !startsWith(github.head_ref, 'wasm-artifacts/pr-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: |
+            package.json
+            scripts/format-pr.js
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { pathToFileURL } = await import("node:url");
+            const script = await import(pathToFileURL(process.cwd() + "/scripts/format-pr.js"));
+            return script.cleanup(github, context);

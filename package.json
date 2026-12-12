@@ -1,0 +1,53 @@
+{
+  "name": "my-qwik-empty-starter",
+  "description": "Blank project with routing included",
+  "engines": {
+    "node": ">=24"
+  },
+  "engines-annotation": "Mostly required by sharp which needs a Node-API v9 compatible runtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "qwik build",
+    "build.client": "vite build",
+    "build.preview": "vite build --ssr src/entry.preview.tsx",
+    "build.server": "qwik check-client src dist && vite build -c adapters/vercel-edge/vite.config.ts",
+    "build.types": "tsc --incremental --noEmit",
+    "build.wasm": "wasm-pack build ./crates/wasm-core --target bundler --out-name wasm_core --no-gitignore",
+    "deploy": "vercel deploy",
+    "dev": "vite --mode ssr",
+    "dev.debug": "node --inspect-brk ./node_modules/vite/bin/vite.js --mode ssr --force",
+    "fmt": "deno fmt && pnpm run lint",
+    "fmt.check": "deno fmt --check",
+    "lint": "eslint \"src/**/*.ts*\" \"scripts/**/*.js\"",
+    "preview": "qwik build preview && vite preview --open",
+    "start": "vite --open --mode ssr",
+    "test": "pnpm run test.unit && pnpm run e2e",
+    "test.e2e": "playwright test",
+    "test.unit": "vitest components",
+    "test.unit.ui": "vitest --ui components",
+    "qwik": "qwik"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@playwright/test": "^1.38.1",
+    "@qwik.dev/core": "^2.0.0-rc.6",
+    "@qwik.dev/router": "^2.0.0-rc.6",
+    "@types/node": "25.6.0",
+    "@vitest/ui": "^0.34.6",
+    "eslint": "10.0.3",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-qwik": "^2.0.0-rc.6",
+    "globals": "17.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.1",
+    "typescript-plugin-css-modules": "latest",
+    "vercel": "^29.1.1",
+    "vite": "8.2.1",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "wasm-core": "workspace:*"
+  }
+}
