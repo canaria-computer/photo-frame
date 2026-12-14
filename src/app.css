@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@plugin "@tailwindcss/typography";
+@config "../tailwind.config.ts";
+@source "./routes";
+@source "./components";
+@source "../tests/routes";
