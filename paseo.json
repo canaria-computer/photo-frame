@@ -1,0 +1,13 @@
+{
+  "worktree": {
+    "setup": "pnpm i"
+  },
+  "metadataGeneration": {
+    "commitMessage": {
+      "instructions": "スコープ付きのConventional Commitsと [Gitmoji](https://gitmoji.dev/) の合体方式。\nCCのルールに基づきプレフィックスを付けた後に 絵文字を Gitmojiのルールで本文に載せる。\nボディを書かない。 1行コミット\nCo-Autherを記述しない。"
+    },
+    "pullRequest": {
+      "instructions": "何を変更したか、どういう影響があるかを詳細に書く。"
+    }
+  }
+}

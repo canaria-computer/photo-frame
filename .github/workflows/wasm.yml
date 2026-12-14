@@ -1,0 +1,71 @@
+name: WASM artifacts
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wasm-artifacts-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify WASM artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      proposal-ready: ${{ steps.upload.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.91.1"
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack@0.15.1
+      - name: Rebuild and compare WASM package
+        id: compare
+        run: uv run --script scripts/wasm_ci.py verify "$RUNNER_TEMP/wasm-package.zip"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: failure() && steps.compare.outputs.mismatch == 'true'
+        with:
+          name: wasm-package
+          path: ${{ runner.temp }}/wasm-package.zip
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  propose:
+    name: Propose WASM artifact update
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.outputs.proposal-ready == 'true' && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.event.pull_request.head.ref, 'wasm-artifacts/pr-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: scripts/wasm_ci.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: wasm-package
+          path: ${{ runner.temp }}
+      - name: Open WASM update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --script scripts/wasm_ci.py propose "$RUNNER_TEMP/wasm-package.zip"

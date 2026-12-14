@@ -1,0 +1,7 @@
+@scope (html:has([data-style-framework="tailwind"])) {
+  @import "tailwindcss" source(none);
+}
+@config "../tailwind.config.ts";
+@source "./routes/app";
+@source "./components";
+@source "../tests/routes";

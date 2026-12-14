@@ -1,0 +1,59 @@
+{
+  "name": "my-qwik-empty-starter",
+  "description": "Blank project with routing included",
+  "engines": {
+    "node": ">=24"
+  },
+  "engines-annotation": "Mostly required by sharp which needs a Node-API v9 compatible runtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "qwik build",
+    "build.client": "vite build",
+    "build.preview": "vite build --ssr src/entry.preview.tsx",
+    "build.server": "qwik check-client src dist && vite build -c adapters/vercel-edge/vite.config.ts",
+    "build.types": "tsc --incremental --noEmit",
+    "build.wasm": "wasm-pack build ./crates/wasm-core --target bundler --out-name wasm_core --no-gitignore",
+    "deploy": "vercel deploy",
+    "dev": "vite --mode ssr",
+    "dev.debug": "node --inspect-brk ./node_modules/vite/bin/vite.js --mode ssr --force",
+    "lint": "eslint \"src/**/*.ts*\" \"tests/routes/**/*.tsx\" \"scripts/**/*.js\"",
+    "preview": "qwik build preview && vite preview --open",
+    "start": "vite --open --mode ssr",
+    "test": "pnpm run test.unit --run && pnpm run test.e2e",
+    "test.e2e": "playwright test",
+    "test.unit": "vitest src tests/routes",
+    "test.unit.ui": "vitest --ui src tests/routes",
+    "qwik": "qwik"
+  },
+  "devDependencies": {
+    "@egoist/tailwindcss-icons": "^1.9.2",
+    "@eslint/js": "latest",
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/meteocons": "^1.2.5",
+    "@iconify-json/wi": "^1.2.1",
+    "@playwright/test": "^1.38.1",
+    "@qwik.dev/core": "^2.0.0-rc.6",
+    "@qwik.dev/router": "^2.0.0-rc.6",
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "25.6.0",
+    "@vitest/ui": "^0.34.6",
+    "eslint": "10.0.3",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-qwik": "^2.0.0-rc.6",
+    "globals": "17.0.0",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "tailwindcss": "^4.1.4",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.1",
+    "typescript-plugin-css-modules": "latest",
+    "vercel": "^29.1.1",
+    "vite": "8.2.1",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "mdst-ui": "^2.1.1",
+    "wasm-core": "workspace:*"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "automerge": false,
+  "baseBranchPatterns": ["main"],
+  "configMigration": true,
+  "extends": [
+    "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "ignoreTests": false,
+  "internalChecksFilter": "strict",
+  "lockFileMaintenance": {
+    "automerge": false,
+    "enabled": true
+  },
+  "minimumReleaseAge": "1 day",
+  "packageRules": [
+    {
+      "description": "Wait 14 days for npm releases",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "automerge": true,
+      "description": "Automerge minor updates only",
+      "matchUpdateTypes": ["minor"]
+    },
+    {
+      "automerge": false,
+      "dependencyDashboardApproval": false,
+      "description": "Open individual PRs for major updates",
+      "groupName": null,
+      "matchUpdateTypes": ["major"]
+    }
+  ],
+  "platformAutomerge": true,
+  "prHourlyLimit": 3,
+  "rangeStrategy": "pin",
+  "schedule": ["* * 1,15 * *"],
+  "semanticCommits": "enabled",
+  "separateMajorMinor": true,
+  "separateMinorPatch": true,
+  "timezone": "Asia/Tokyo",
+  "vulnerabilityAlerts": {
+    "automerge": false,
+    "enabled": true,
+    "prConcurrentLimit": 5
+  }
+}

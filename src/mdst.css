@@ -1,0 +1,3 @@
+@scope (html:has(.mdst-ui)) {
+  @import "mdst-ui";
+}

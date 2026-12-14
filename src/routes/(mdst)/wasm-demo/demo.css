@@ -1,0 +1,59 @@
+main {
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 4rem) 1rem;
+  display: grid;
+  gap: var(--mdst-space-md, 1rem);
+  font-family: var(--mdst-font-ui, system-ui), sans-serif;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+header p {
+  color: var(--mdst-color-muted, #666);
+}
+
+label,
+figcaption {
+  font-weight: 600;
+}
+
+figure {
+  margin: 1rem 0 0;
+  overflow: hidden;
+}
+
+figcaption {
+  padding: var(--mdst-space-md, 1rem);
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  min-block-size: 14rem;
+  background: var(--mdst-color-subtle, #f4f4f4);
+}
+
+.preview > * {
+  grid-area: 1 / 1;
+}
+
+.preview p {
+  padding: 1rem;
+  text-align: center;
+}
+
+canvas {
+  opacity: 0;
+  max-inline-size: 100%;
+  max-block-size: 65vh;
+  object-fit: contain;
+}
+
+canvas.ready {
+  opacity: 1;
+}
