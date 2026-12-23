@@ -7,9 +7,9 @@ settings:
 importers:
   .:
     dependencies:
-      mdst-ui:
-        specifier: ^2.1.1
-        version: 2.1.1
+      tailwind-merge:
+        specifier: ^3.7.3
+        version: 3.7.3
       wasm-core:
         specifier: workspace:*
         version: link:crates/wasm-core/pkg
@@ -6275,11 +6275,6 @@ packages:
       integrity: sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==,
     }
 
-  mdst-ui@2.1.1:
-    resolution: {
-      integrity: sha512-AbFmVONJCrDNRus8o3KHFhRk6VwWERjZATyVHNZaoIpHZ8Z0Tu0zIOOkERMp3NBn8a7QEf/ywATPQGgjoDsE5w==,
-    }
-
   mdurl@1.0.1:
     resolution: {
       integrity: sha512-/sKlQJCBYVY9Ers9hqzKou4H6V5UWc/M59TH2dvkt+84itfnq7uFOMLpOiOS4ujvHP4etln18fmIxA5R5fll0g==,
@@ -8198,6 +8193,11 @@ packages:
     }
     engines: { node: ">=16" }
     hasBin: true
+
+  tailwind-merge@3.7.3:
+    resolution: {
+      integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==,
+    }
 
   tailwindcss@4.3.5:
     resolution: {
@@ -13697,8 +13697,6 @@ snapshots:
 
   mdn-data@2.27.1: {}
 
-  mdst-ui@2.1.1: {}
-
   mdurl@1.0.1: {}
 
   media-query-parser@2.0.2:
@@ -15401,6 +15399,8 @@ snapshots:
       csso: 5.0.5
       picocolors: 1.1.1
       sax: 1.6.1
+
+  tailwind-merge@3.7.3: {}
 
   tailwindcss@4.3.5: {}
 
