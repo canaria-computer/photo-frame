@@ -72,6 +72,9 @@ this repository.
   `dangerouslySetInnerHTML`.
 - Tailwind scans `src/routes`, `src/components`, and the styling test route
   fixtures in `tests/routes` explicitly.
+- `src/routes/(mdst)/layout.tsx` applies the Tailwind Typography `prose` class to
+  content routes. Use `not-prose` on custom UI sections such as the WASM demo
+  when the prose typography should not affect their children.
 - The existing `@egoist/tailwindcss-icons` plugin supports the installed `mdi`,
   `meteocons`, and `wi` collections, for example `i-mdi-home`,
   `i-meteocons-clear-day`, and `i-wi-day-sunny`. They are available on every

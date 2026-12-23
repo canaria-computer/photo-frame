@@ -11,7 +11,7 @@ export default component$(() => {
   const state = useSignal<"empty" | "ready" | "error">("empty");
 
   return (
-    <main class="mx-auto grid max-w-4xl gap-4 px-4 py-8 sm:py-16">
+    <main class="not-prose mx-auto grid gap-4">
       <header class="grid gap-1">
         <h1 class="text-4xl font-semibold tracking-tight">{messages.title}</h1>
         <p class="text-neutral-600">{messages.description}</p>
