@@ -1,12 +1,7 @@
-import { Slot, component$, useStyles$ } from "@qwik.dev/core";
+import { Slot, component$ } from "@qwik.dev/core";
 
-import styles from "~/mdst.css?inline";
-
-export default component$(() => {
-  useStyles$(styles);
-  return (
-    <div class="mdst-ui">
-      <Slot />
-    </div>
-  );
-});
+export default component$(() => (
+  <div class="prose mx-auto max-w-4xl px-4 py-8 sm:py-16">
+    <Slot />
+  </div>
+));

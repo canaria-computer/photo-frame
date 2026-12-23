@@ -60,34 +60,31 @@ this repository.
   directly in their owning test route folder. Do not introduce a separate
   `src/testing` component category.
 
-## Warning: Route-Specific Styling
+## Styling
 
-- Unlike a conventional application with one global CSS framework, this project
-  separates frameworks through Qwik route groups and layout inheritance.
-  `src/routes/app/layout.tsx` provides Tailwind CSS, including Preflight, only
-  for `/app` and its descendants. Put all other pages under `src/routes/(mdst)`;
-  its layout provides mdst-ui and a `.mdst-ui` container. Parenthesized groups
-  do not change public URLs. `/application` belongs in `(mdst)`, not `app`.
-- Keep framework CSS in these layouts, not in `src/root.tsx` or global imports.
+- Tailwind CSS is the only CSS framework and applies globally. `src/root.tsx`
+  imports `src/app.css?inline` and registers it through Qwik's `useStyles$()`
+  API, so Tailwind including Preflight is available on every route.
+- Keep framework CSS in `src/app.css`, not in route layouts or global imports.
   `src/global.css` is reserved for framework-independent styles. Do not add
   pathname checks, computed signals, or SSR manifest rewriting to choose CSS.
-- Each layout imports its stylesheet with `?inline` and registers it through
-  Qwik's `useStyles$()` API. Do not render framework CSS through a handwritten
-  style element or `dangerouslySetInnerHTML`. `useStyles$()` loads global CSS;
-  layout inheritance alone does not remove that CSS during client navigation.
-- Layout bypasses (`!`) also bypass the associated styling. Keep pages under
-  their framework's layout unless intentionally providing replacement styling.
-- Tailwind scans `src/routes/app`, `src/components`, and the styling test route
-  fixtures in `tests/routes` explicitly. Shared components still follow the
-  styling rules of the URL where they are rendered; scanning a component does
-  not enable Tailwind outside `/app`.
-- Warning: Tailwind Icons are also restricted to `/app` routes. They are not
-  available on mdst-ui pages. The existing `@egoist/tailwindcss-icons` plugin
-  supports the installed `mdi`, `meteocons`, and `wi` collections, for example
-  `i-mdi-home`, `i-meteocons-clear-day`, and `i-wi-day-sunny`.
+- Do not render framework CSS through a handwritten style element or
+  `dangerouslySetInnerHTML`.
+- Tailwind scans `src/routes`, `src/components`, and the styling test route
+  fixtures in `tests/routes` explicitly.
+- `src/routes/(mdst)/layout.tsx` applies the Tailwind Typography `prose` class to
+  content routes. Use `not-prose` on custom UI sections such as the WASM demo
+  when the prose typography should not affect their children.
+- The existing `@egoist/tailwindcss-icons` plugin supports the installed `mdi`,
+  `meteocons`, and `wi` collections, for example `i-mdi-home`,
+  `i-meteocons-clear-day`, and `i-wi-day-sunny`. They are available on every
+  route.
 - Write complete, static icon and utility class names; do not construct them by
   concatenating strings. Register the icon plugin only in `tailwind.config.ts`,
   which `src/app.css` loads with `@config`.
+- Use `cn` from `~/utils/cn` when combining or conditionally applying Tailwind
+  classes. It accepts strings, arrays, object maps, and falsy values, and uses
+  `tailwind-merge` so later classes win over conflicting earlier classes.
 - Do not add `aria-hidden` or any other ARIA attribute to decorative icons.
   Their mask-only spans contain no text, so they already expose nothing to
   assistive technology.

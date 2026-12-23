@@ -1,4 +1,4 @@
-import { $, component$, useOnDocument } from "@qwik.dev/core";
+import { $, component$, useOnDocument, useStyles$ } from "@qwik.dev/core";
 import {
   DocumentHeadTags,
   RouterOutlet,
@@ -6,9 +6,11 @@ import {
   useQwikRouter,
 } from "@qwik.dev/router";
 
+import styles from "./app.css?inline";
 import "./global.css";
 
 export default component$(() => {
+  useStyles$(styles);
   useQwikRouter({ viewTransition: true });
   const { url } = useLocation();
 
