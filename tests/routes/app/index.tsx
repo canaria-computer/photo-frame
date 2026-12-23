@@ -1,1 +1,1 @@
-export { default, head } from "~/routes/(mdst)/index";
+export { default, head } from "~/routes/(propose)/index";
