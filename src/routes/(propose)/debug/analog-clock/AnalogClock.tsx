@@ -3,9 +3,8 @@ import { component$, useStylesScoped$ } from "@qwik.dev/core";
 import { CLOCK_CYCLE_A } from "./clock";
 import clockCss from "./clock.css?inline";
 
-import type { CSSProperties } from "@qwik.dev/core";
-
 import type { ClockCalibration, ClockCycle } from "./clock";
+import type { CSSProperties } from "@qwik.dev/core";
 
 interface AnalogClockProps {
   calibration: ClockCalibration | null;
@@ -55,24 +54,24 @@ export const AnalogClock = component$<AnalogClockProps>(
       >
         {MINUTE_TICKS.map((slot) => (
           <div
-            key={`minute-${slot}`}
+            key={slot}
             class="absolute inset-0 rotate-[calc(var(--clock-slot)*6deg)]"
             style={{ "--clock-slot": slot }}
           >
             <span
-              id={`minute-tick-${slot}`}
+              id={`minute-tick-${slot.toString()}`}
               class="absolute top-[2.5%] left-1/2 h-2 w-px -translate-x-1/2 bg-black"
             />
           </div>
         ))}
         {HOUR_TICKS.map((index) => (
           <div
-            key={`hour-${index}`}
+            key={index}
             class="absolute inset-0 rotate-[calc(var(--clock-slot)*6deg)]"
             style={{ "--clock-slot": index * 5 }}
           >
             <span
-              id={`hour-tick-${index}`}
+              id={`hour-tick-${index.toString()}`}
               class="absolute top-[2.5%] left-1/2 h-4 w-0.75 -translate-x-1/2 bg-black"
             />
           </div>
