@@ -9,6 +9,9 @@ const expect = baseExpect.configure({ timeout: 20_000 });
 
 test.setTimeout(60_000);
 
+/* Open-Meteo の応答を page.route で差し替えるため、Service Worker による横取りを無効にする。 */
+test.use({ serviceWorkers: "block" });
+
 const API_URL = "https://api.open-meteo.com/**";
 
 const FIXTURE_DIRECTORY = "./fixtures/open-meteo";
@@ -165,9 +168,7 @@ test.describe("位置情報が許可されている場合", () => {
     await page.clock.fastForward(REFRESH_INTERVAL);
 
     await expect(findProgressBar(page)).toBeVisible();
-    await expect
-      .poll(() => weatherApi.requests.length)
-      .toBe(2);
+    await expect.poll(() => weatherApi.requests.length).toBe(2);
     await expect(findHumidity(page)).toHaveText(TOKYO_HUMIDITY);
 
     secondResponse.open();
