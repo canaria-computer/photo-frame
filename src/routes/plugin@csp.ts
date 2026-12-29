@@ -4,6 +4,7 @@ import type { RequestHandler } from "@qwik.dev/router";
 
 const policy = [
   "default-src 'self'",
+  "connect-src 'self' https://api.open-meteo.com",
   "img-src 'self' data:",
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",

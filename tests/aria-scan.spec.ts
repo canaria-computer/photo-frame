@@ -6,6 +6,7 @@ const routePaths = [
   "/",
   "/wasm-demo/",
   "/application/",
+  "/debug/meteo/",
   "/app",
   "/app/",
   "/app/nested/",

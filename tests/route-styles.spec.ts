@@ -29,10 +29,13 @@ async function expectTailwindStyles(page: Page, expectsProse: boolean) {
   }
 }
 
+const NOT_PROSE_PATHS = ["/wasm-demo/", "/debug/meteo/"];
+
 for (const path of [
   "/",
   "/wasm-demo/",
   "/application/",
+  "/debug/meteo/",
   "/app",
   "/app/",
   "/app/nested/",
@@ -42,10 +45,8 @@ for (const path of [
     await page.goto(path);
     await expectTailwindStyles(page, expectsProse);
     if (expectsProse) {
-      await expect(page.locator("h1")).toHaveCSS(
-        "font-weight",
-        path === "/wasm-demo/" ? "600" : "800",
-      );
+      const headingWeight = NOT_PROSE_PATHS.includes(path) ? "600" : "800";
+      await expect(page.locator("h1")).toHaveCSS("font-weight", headingWeight);
     }
   });
 }
