@@ -1,0 +1,75 @@
+#clock-numerals {
+  counter-reset: clock-numeral 0;
+}
+
+#clock-numerals > div {
+  counter-increment: clock-numeral 1;
+}
+
+#clock-numerals > div > span::before,
+#clock-numerals > div > span::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#clock-numerals > div > span::before {
+  content: counter(clock-numeral, upper-roman);
+  opacity: calc(1 - var(--clock-numeral-arabic, 0));
+}
+
+#clock-numerals > div > span::after {
+  content: counter(clock-numeral, decimal);
+  opacity: var(--clock-numeral-arabic, 0);
+}
+
+#hour-hand,
+#minute-hand,
+#second-hand {
+  animation-name: var(--clock-cycle, analog-clock-turn-a);
+  animation-duration: var(--clock-duration);
+  animation-timing-function: var(--clock-motion, linear);
+  animation-delay: calc(var(--clock-phase, 0) * -1s);
+  animation-iteration-count: infinite;
+  animation-play-state: var(--clock-play-state, paused);
+}
+
+#hour-hand {
+  --clock-duration: 43200s;
+  --clock-phase: var(--clock-hour-phase, 0);
+  --clock-motion: var(--clock-hour-motion, linear);
+}
+
+#minute-hand {
+  --clock-duration: 3600s;
+  --clock-phase: var(--clock-minute-phase, 0);
+  --clock-motion: var(--clock-minute-motion, linear);
+}
+
+#second-hand {
+  --clock-duration: 60s;
+  --clock-phase: var(--clock-second-phase, 0);
+  --clock-motion: var(--clock-second-motion, linear);
+}
+
+@keyframes analog-clock-turn-a {
+  from {
+    transform: rotate(0turn);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes analog-clock-turn-b {
+  from {
+    transform: rotate(0turn);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
