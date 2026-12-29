@@ -72,8 +72,8 @@ this repository.
   `dangerouslySetInnerHTML`.
 - Tailwind scans `src/routes`, `src/components`, and the styling test route
   fixtures in `tests/routes` explicitly.
-- `src/routes/(mdst)/layout.tsx` applies the Tailwind Typography `prose` class to
-  content routes. Use `not-prose` on custom UI sections such as the WASM demo
+- `src/routes/(propose)/layout.tsx` applies the Tailwind Typography `prose` class
+  to content routes. Use `not-prose` on custom UI sections such as the WASM demo
   when the prose typography should not affect their children.
 - The existing `@egoist/tailwindcss-icons` plugin supports the installed `mdi`,
   `meteocons`, and `wi` collections, for example `i-mdi-home`,
@@ -85,6 +85,12 @@ this repository.
 - Use `cn` from `~/utils/cn` when combining or conditionally applying Tailwind
   classes. It accepts strings, arrays, object maps, and falsy values, and uses
   `tailwind-merge` so later classes win over conflicting earlier classes.
+- Wrap Tailwind class strings that are stored in constants, object values, or
+  other variables in `tw` from `~/utils/tw`, so the Tailwind IntelliSense
+  completes class names there. `tw` returns the string unchanged and needs no
+  library. The workspace `.vscode/settings.json` lists it in
+  `tailwindCSS.classFunctions` and turns on `editor.quickSuggestions` for
+  strings.
 - Do not add `aria-hidden` or any other ARIA attribute to decorative icons.
   Their mask-only spans contain no text, so they already expose nothing to
   assistive technology.
