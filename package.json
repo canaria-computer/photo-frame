@@ -55,6 +55,7 @@
     "workbox-build": "^7.4.1"
   },
   "dependencies": {
+    "openmeteo": "^1.2.3",
     "tailwind-merge": "^3.7.3",
     "wasm-core": "workspace:*",
     "workbox-background-sync": "^7.4.1",
