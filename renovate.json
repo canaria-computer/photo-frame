@@ -22,8 +22,17 @@
       "minimumReleaseAge": "14 days"
     },
     {
+      "description": "Keep patch and minor updates together for stable npm dependencies",
+      "matchCurrentVersion": ">=1.0.0",
+      "matchDatasources": ["npm"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchManagers": ["npm"],
+      "separateMinorPatch": false
+    },
+    {
       "automerge": true,
-      "description": "Automerge stable npm patch and minor updates",
+      "description": "Group and automerge stable npm patch and minor updates",
+      "groupName": "npm non-major dependencies",
       "matchCurrentVersion": ">=1.0.0",
       "matchDatasources": ["npm"],
       "matchDepTypes": ["dependencies", "devDependencies"],
