@@ -97,8 +97,8 @@ importers:
         specifier: 17.15.0
         version: 17.15.0
       prettier-plugin-tailwindcss:
-        specifier: 0.6.14
-        version: 0.6.14(prettier@3.10.2)
+        specifier: 0.8.1
+        version: 0.8.1(prettier@3.10.2)
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -5318,9 +5318,9 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier-plugin-tailwindcss@0.6.14:
-    resolution: {integrity: sha512-pi2e/+ZygeIqntN+vC573BcW5Cve8zUB0SSAGxqpB4f96boZF4M3phPVoOFCeypwkpRYdi7+jQ5YJJUwrkGUAg==}
-    engines: {node: '>=14.21.3'}
+  prettier-plugin-tailwindcss@0.8.1:
+    resolution: {integrity: sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw==}
+    engines: {node: '>=20.19'}
     peerDependencies:
       '@ianvs/prettier-plugin-sort-imports': '*'
       '@prettier/plugin-hermes': '*'
@@ -5332,14 +5332,12 @@ packages:
       prettier: ^3.0
       prettier-plugin-astro: '*'
       prettier-plugin-css-order: '*'
-      prettier-plugin-import-sort: '*'
       prettier-plugin-jsdoc: '*'
       prettier-plugin-marko: '*'
       prettier-plugin-multiline-arrays: '*'
       prettier-plugin-organize-attributes: '*'
       prettier-plugin-organize-imports: '*'
       prettier-plugin-sort-imports: '*'
-      prettier-plugin-style-order: '*'
       prettier-plugin-svelte: '*'
     peerDependenciesMeta:
       '@ianvs/prettier-plugin-sort-imports':
@@ -5360,8 +5358,6 @@ packages:
         optional: true
       prettier-plugin-css-order:
         optional: true
-      prettier-plugin-import-sort:
-        optional: true
       prettier-plugin-jsdoc:
         optional: true
       prettier-plugin-marko:
@@ -5373,8 +5369,6 @@ packages:
       prettier-plugin-organize-imports:
         optional: true
       prettier-plugin-sort-imports:
-        optional: true
-      prettier-plugin-style-order:
         optional: true
       prettier-plugin-svelte:
         optional: true
@@ -8455,11 +8449,11 @@ snapshots:
 
   '@types/postcss-modules-local-by-default@4.0.2':
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   '@types/postcss-modules-scope@3.0.4':
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   '@types/prismjs@1.26.6': {}
 
@@ -10664,6 +10658,10 @@ snapshots:
     dependencies:
       postcss: 8.5.34
 
+  icss-utils@5.1.0(postcss@8.5.35):
+    dependencies:
+      postcss: 8.5.35
+
   idb@7.1.1: {}
 
   ieee754@1.2.1: {}
@@ -12352,12 +12350,12 @@ snapshots:
     dependencies:
       postcss: 8.5.34
 
-  postcss-load-config@3.1.4(postcss@8.5.34)(ts-node@10.9.1(@types/node@25.9.13)(typescript@6.0.3)):
+  postcss-load-config@3.1.4(postcss@8.5.35)(ts-node@10.9.1(@types/node@25.9.13)(typescript@6.0.3)):
     dependencies:
       lilconfig: 2.1.0
       yaml: 1.10.3
     optionalDependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
       ts-node: 10.9.1(@types/node@25.9.13)(typescript@6.0.3)
 
   postcss-load-config@4.0.2(postcss@8.5.34)(ts-node@10.9.1(@types/node@25.9.13)(typescript@6.0.3)):
@@ -12372,6 +12370,10 @@ snapshots:
     dependencies:
       postcss: 8.5.34
 
+  postcss-modules-extract-imports@3.1.0(postcss@8.5.35):
+    dependencies:
+      postcss: 8.5.35
+
   postcss-modules-local-by-default@4.2.0(postcss@8.5.34):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.34)
@@ -12379,9 +12381,21 @@ snapshots:
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
+  postcss-modules-local-by-default@4.2.0(postcss@8.5.35):
+    dependencies:
+      icss-utils: 5.1.0(postcss@8.5.35)
+      postcss: 8.5.35
+      postcss-selector-parser: 7.2.1
+      postcss-value-parser: 4.2.0
+
   postcss-modules-scope@3.2.1(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
+      postcss-selector-parser: 7.2.1
+
+  postcss-modules-scope@3.2.1(postcss@8.5.35):
+    dependencies:
+      postcss: 8.5.35
       postcss-selector-parser: 7.2.1
 
   postcss-modules-values@4.0.0(postcss@8.5.34):
@@ -12428,7 +12442,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-tailwindcss@0.6.14(prettier@3.10.2):
+  prettier-plugin-tailwindcss@0.8.1(prettier@3.10.2):
     dependencies:
       prettier: 3.10.2
 
@@ -13419,14 +13433,14 @@ snapshots:
       '@types/postcss-modules-local-by-default': 4.0.2
       '@types/postcss-modules-scope': 3.0.4
       dotenv: 16.6.1
-      icss-utils: 5.1.0(postcss@8.5.34)
+      icss-utils: 5.1.0(postcss@8.5.35)
       less: 4.9.1(supports-color@7.2.0)
       lodash.camelcase: 4.3.0
-      postcss: 8.5.34
-      postcss-load-config: 3.1.4(postcss@8.5.34)(ts-node@10.9.1(@types/node@25.9.13)(typescript@6.0.3))
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.34)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.34)
-      postcss-modules-scope: 3.2.1(postcss@8.5.34)
+      postcss: 8.5.35
+      postcss-load-config: 3.1.4(postcss@8.5.35)(ts-node@10.9.1(@types/node@25.9.13)(typescript@6.0.3))
+      postcss-modules-extract-imports: 3.1.0(postcss@8.5.35)
+      postcss-modules-local-by-default: 4.2.0(postcss@8.5.35)
+      postcss-modules-scope: 3.2.1(postcss@8.5.35)
       reserved-words: 0.1.2
       sass: 1.109.0
       source-map-js: 1.3.0
