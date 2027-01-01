@@ -9,98 +9,98 @@ importers:
   .:
     dependencies:
       openmeteo:
-        specifier: ^1.2.3
+        specifier: 1.2.3
         version: 1.2.3
       tailwind-merge:
-        specifier: ^3.7.3
+        specifier: 3.7.3
         version: 3.7.3
       wasm-core:
         specifier: workspace:*
         version: link:crates/wasm-core/pkg
       workbox-background-sync:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-broadcast-update:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-cacheable-response:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-expiration:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-precaching:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-range-requests:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-routing:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-strategies:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
       workbox-window:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1
     devDependencies:
       '@egoist/tailwindcss-icons':
-        specifier: ^1.9.2
+        specifier: 1.9.2
         version: 1.9.2(tailwindcss@4.3.5)
       '@eslint/js':
         specifier: latest
         version: 10.0.1(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))
       '@iconify-json/mdi':
-        specifier: ^1.2.3
+        specifier: 1.2.3
         version: 1.2.3
       '@iconify-json/meteocons':
-        specifier: ^1.2.5
+        specifier: 1.2.5
         version: 1.2.5
       '@iconify-json/wi':
-        specifier: ^1.2.1
+        specifier: 1.2.1
         version: 1.2.1
       '@playwright/test':
-        specifier: ^1.38.1
+        specifier: 1.66.0
         version: 1.66.0
       '@qwik.dev/core':
-        specifier: ^2.0.0-rc.6
+        specifier: 2.0.0-rc.6
         version: 2.0.0-rc.6(@babel/parser@7.29.18)(@oxc-project/types@0.158.0)(esbuild@0.17.6)(prettier@2.7.1)(rolldown@1.2.19)(rollup@4.70.2)(vite@8.2.1(@types/node@25.6.0)(jiti@2.7.0)(less@4.9.1(supports-color@7.2.0))(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1))(vitest@4.1.12)
       '@qwik.dev/router':
-        specifier: ^2.0.0-rc.6
+        specifier: 2.0.0-rc.6
         version: 2.0.0-rc.6(@qwik.dev/core@2.0.0-rc.6(@babel/parser@7.29.18)(@oxc-project/types@0.158.0)(esbuild@0.17.6)(prettier@2.7.1)(rolldown@1.2.19)(rollup@4.70.2)(vite@8.2.1(@types/node@25.6.0)(jiti@2.7.0)(less@4.9.1(supports-color@7.2.0))(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1))(vitest@4.1.12))(rollup@4.70.2)(supports-color@7.2.0)(typescript@6.0.3)(vite@8.2.1(@types/node@25.6.0)(jiti@2.7.0)(less@4.9.1(supports-color@7.2.0))(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1))
       '@tailwindcss/typography':
-        specifier: ^0.5.20
+        specifier: 0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
       '@tailwindcss/vite':
-        specifier: ^4.1.4
+        specifier: 4.3.5
         version: 4.3.5(vite@8.2.1(@types/node@25.6.0)(jiti@2.7.0)(less@4.9.1(supports-color@7.2.0))(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1))
       '@types/node':
         specifier: 25.6.0
         version: 25.6.0
       '@vitest/ui':
-        specifier: ^0.34.6
+        specifier: 0.34.7
         version: 0.34.7(vitest@4.1.12)
       eslint:
         specifier: 10.0.3
         version: 10.0.3(jiti@2.7.0)(supports-color@7.2.0)
       eslint-import-resolver-typescript:
-        specifier: ^4.4.6
+        specifier: 4.4.6
         version: 4.4.6(@typescript-eslint/utils@8.77.0(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-import-x@4.19.0(@typescript-eslint/parser@8.77.0(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-import-x:
-        specifier: ^4.19.0
+        specifier: 4.19.0
         version: 4.19.0(@typescript-eslint/parser@8.77.0(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-qwik:
-        specifier: ^2.0.0-rc.6
+        specifier: 2.0.0-rc.6
         version: 2.0.0-rc.6(eslint@10.0.3(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       globals:
         specifier: 17.0.0
         version: 17.0.0
       prettier-plugin-tailwindcss:
-        specifier: ^0.6.11
+        specifier: 0.6.14
         version: 0.6.14(prettier@3.10.2)
       tailwindcss:
-        specifier: ^4.1.4
+        specifier: 4.3.5
         version: 4.3.5
       typescript:
         specifier: 6.0.3
@@ -112,16 +112,16 @@ importers:
         specifier: latest
         version: 5.3.1(supports-color@7.2.0)(ts-node@10.9.1(@types/node@25.6.0)(typescript@6.0.3))(typescript@6.0.3)
       vercel:
-        specifier: ^29.1.1
+        specifier: 29.4.0
         version: 29.4.0(@types/node@25.6.0)(less@4.9.1(supports-color@7.2.0))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(supports-color@7.2.0)(terser@5.51.4)(ts-node@10.9.1(@types/node@25.6.0)(typescript@6.0.3))
       vite:
         specifier: 8.2.1
         version: 8.2.1(@types/node@25.6.0)(jiti@2.7.0)(less@4.9.1(supports-color@7.2.0))(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1)
       vitest:
-        specifier: ^4.1.10
+        specifier: 4.1.12
         version: 4.1.12(@edge-runtime/vm@2.1.2)(@types/node@25.6.0)(@vitest/ui@0.34.7)(vite@8.2.1(@types/node@25.6.0)(jiti@2.7.0)(less@4.9.1(supports-color@7.2.0))(sass@1.109.0)(stylus@0.62.0(supports-color@7.2.0))(terser@5.51.4)(yaml@2.9.1))
       workbox-build:
-        specifier: ^7.4.1
+        specifier: 7.4.1
         version: 7.4.1(supports-color@7.2.0)
 
   crates/wasm-core/pkg: {}
